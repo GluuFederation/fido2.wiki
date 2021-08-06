@@ -22,7 +22,7 @@ Once verified, this attestation guarantees that an authentic Apple device perfor
 Apple Anonymous Attestation is first of its kind, providing a service like an Anonymization CA, where the authenticator works with a cloud operated CA owned by its manufacturer to dynamically generate per-credential attestation certificates such that no identification information of the authenticator will be revealed to websites in the attestation statement. Furthermore, among data relevant to the registration ceremony, only the public key of the credential along with a hash of the concatenated authenticator data and client data are sent to the CA for attestation, and the CA will not store any of these. This approach makes the whole attestation process privacy preserving. In addition, this approach avoids the security pitfall of Basic Attestation that the compromising of a single device results in revoking certificates from all devices with the same attestation certificate.
 
 
-5. WebAuthn promise based API for create cred
+5. WebAuthn promise based API for creating a platform authenticator( Touch ID) cred
 
 ```
  var credentialDetails = {
@@ -53,6 +53,7 @@ Apple Anonymous Attestation is first of its kind, providing a service like an An
             navigator.credentials.create({ 'publicKey': credentialDetails })
                 .then((newCredential) => {
                    // pass this information to the FIDO2 server to register the credential
+                   
                 })
                 .catch((error) => {
                     
@@ -60,5 +61,17 @@ Apple Anonymous Attestation is first of its kind, providing a service like an An
                 })
 ``` 
 
+6. Attestation on FIDO2 server (Enrolling / Registering the cred)
+The response to the WebAuthn API call in the above step5 returns a response which contains metadata and an attestation object. 
+In the FIDO server we do the following
+b. validate metadata which comprises of Client data and Authenticator data
+a. The credential ID which identifies the device is persisted
+b. Validate the attestation statement which is part of Authentication data (which contains public key data and attestation certificates).
+   The implementation of this was done referring to the only blog available -  
 
+ 
+6.  WebAuthn promise based API for using a Touch ID credential
 
+```
+
+```
