@@ -64,14 +64,18 @@ Apple Anonymous Attestation is first of its kind, providing a service like an An
 6. Attestation on FIDO2 server (Enrolling / Registering the cred)
 The response to the WebAuthn API call in the above step5 returns a response which contains metadata and an attestation object. 
 In the FIDO server we do the following
-b. validate metadata which comprises of Client data and Authenticator data
-a. The credential ID which identifies the device is persisted
+a. validate metadata which comprises of Client data and Authenticator data
 b. Validate the attestation statement which is part of Authentication data (which contains public key data and attestation certificates).
-   The implementation of this was done referring to the only blog available -  
+   The implementation of this was done referring to the only blog available on this subject - https://medium.com/webauthnworks/webauthn-fido2-verifying-apple-anonymous-attestation-5eaff334c849
 
+https://www.apple.com/certificateauthority/Apple_WebAuthn_Root_CA.pem
+ 
+c Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
  
 6.  WebAuthn promise based API for using a Touch ID credential
 
 ```
 
 ```
+7. Verify the credential on the FIDO2 server (assertion)
+Use the previously saved credential (public key) to verify signature. This step is similar to all authenticator devices has no additional changes for Touch ID.
