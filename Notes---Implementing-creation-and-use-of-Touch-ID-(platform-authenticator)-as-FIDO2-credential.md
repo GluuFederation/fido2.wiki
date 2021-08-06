@@ -66,10 +66,7 @@ The response to the WebAuthn API call in the above step5 returns a response whic
 *  validate metadata which comprises of Client data and Authenticator data
 *  Validate the attestation statement which is part of Authentication data (which contains public key data and attestation certificates).
    The implementation of this was done referring to the only blog available on this subject - https://medium.com/webauthnworks/webauthn-fido2-verifying-apple-anonymous-attestation-5eaff334c849
-
-https://www.apple.com/certificateauthority/Apple_WebAuthn_Root_CA.pem
- 
-c Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
+* Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
  
 6.  WebAuthn promise based API for using a Touch ID credential
 
