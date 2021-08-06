@@ -1,8 +1,8 @@
-Adding Touch ID as a 2FA device to Gluu
+# Adding Touch ID as a 2FA device to Gluu
 
 1. Touch ID - is a platform Authenticator (because it is built-in to the platform)
 
-2. Touch ID on a web app used a standard called Web Auhtentication (WebAuthn) which defines a "promise-based" javascript API for the creation (registration ceremony) and use of authentication credentials based on public key cryptography.  
+2. Touch ID on a web app uses a standard called Web Auhtentication (WebAuthn) which defines a "promise-based" javascript API for the creation (registration ceremony) and use of authentication credentials based on public key cryptography.  
 
  the W3C WebAuthn Working Group was formed: to produce a new specification that can be implemented by all browsers (for desktops and mobiles) and that remains interoperable.
 
@@ -68,10 +68,32 @@ The response to the WebAuthn API call in the above step5 returns a response whic
    The implementation of this was done referring to the only blog available on this subject - https://medium.com/webauthnworks/webauthn-fido2-verifying-apple-anonymous-attestation-5eaff334c849
 * Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
  
-6.  WebAuthn promise based API for using a Touch ID credential
+6.  WebAuthn promise based API for using a Touch ID credential.
+Here **transports: ["internal"]** denotes that the credential is a platform authenticator. 
 
 ```
+var credentials = {
+    publicKey: {
+        challenge: challengeBuffer,
+        allowCredentials: [
+            { type: "public-key", id: credentialIdBuffer1, transports: ["internal"] },
+            // ... more Credential IDs can be supplied.
+        ]
+    }
+};
 
+
+ navigator.credentials.get({ 'publicKey': credentials })
+                .then((credentialResponse) => {
+                   // pass this information to the FIDO2 server to verify the credential
+                   
+                })
+                .catch((error) => {
+                    
+                    console.error('FAILURE: '+ error)
+                })
 ```
+
+
 7. Verify the credential on the FIDO2 server (assertion)
 Use the previously saved credential (public key) to verify signature. This step is similar to all authenticator devices has no additional changes for Touch ID.
