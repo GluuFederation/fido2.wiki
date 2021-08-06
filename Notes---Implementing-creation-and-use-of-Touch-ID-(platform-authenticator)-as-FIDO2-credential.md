@@ -66,6 +66,7 @@ Apple Anonymous Attestation is first of its kind, providing a service like an An
 The response to the WebAuthn API call in the above step5 returns a response which contains metadata and an attestation object.  In the FIDO server we do In the following
 *  validate metadata which comprises of Client data and Authenticator data
 *  Validate the attestation statement which is part of Authentication data (which contains public key data and attestation certificates).
+   The attestation statement is signed by batch private key, who’s public key is in a batch certificate, that is chained to apple attestation root certificate.
    The implementation of this was done referring to the only blog available on this subject - https://medium.com/webauthnworks/webauthn-fido2-verifying-apple-anonymous-attestation-5eaff334c849
 * Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
  
