@@ -68,7 +68,7 @@ The response to the WebAuthn API call in the above step5 returns a response whic
    The implementation of this was done referring to the only blog available on this subject - https://medium.com/webauthnworks/webauthn-fido2-verifying-apple-anonymous-attestation-5eaff334c849
 * Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
  
-6.  WebAuthn promise based API for using a Touch ID credential.
+7.  WebAuthn promise based API for using a Touch ID credential.
 Here **transports: ["internal"]** denotes that the credential is a platform authenticator. 
 
 ```
