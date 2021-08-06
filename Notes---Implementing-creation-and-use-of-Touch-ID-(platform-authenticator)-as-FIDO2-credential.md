@@ -97,5 +97,5 @@ var credentials = {
 ```
 
 
-7. Verify the credential on the FIDO2 server (assertion)
+## 7. Assertion : Verify the credential on the FIDO2 server 
 Use the previously saved credential (public key) to verify signature. This step is similar to all authenticator devices has no additional changes for Touch ID.
