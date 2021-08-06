@@ -69,7 +69,7 @@ The response to the WebAuthn API call in the above step5 returns a response whic
 * Persist this credential ID which will help identifying this platform Authenticator during subsequent sign ins.
  
 7.  WebAuthn promise based API for using a Touch ID credential.
-Here **transports: ["internal"]** denotes that the credential is a platform authenticator. 
+<br/>Here **transports: ["internal"]** denotes that the credential is a platform authenticator. 
 
 ```
 var credentials = {
