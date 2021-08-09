@@ -2,7 +2,7 @@
 
 1. Touch ID - is a platform Authenticator (because it is built-in to the platform)
 
-2. Touch ID on a web app uses a standard called Web Auhtentication (WebAuthn) which defines a "promise-based" javascript API for the creation (registration ceremony) and use of authentication credentials based on public key cryptography.  
+2. Touch ID on a web app uses a standard called Web Auhtentication (WebAuthn) which defines a "promise-based" javascript API for the creation (registration ceremony) and use (authentication ceremony) of authentication credentials based on public key cryptography.  
 
  the W3C WebAuthn Working Group was formed: to produce a new specification that can be implemented by all browsers (for desktops and mobiles) and that remains interoperable.
 
