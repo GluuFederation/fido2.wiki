@@ -6,7 +6,7 @@
 
 2. `wget http://secure.globalsign.com/cacert/root-r3.crt -O /etc/gluu/conf/fido2/mds/cert/root-r3.crt`
 
-2. This folder `/etc/gluu/conf/fido2/mds/toc/toc.jwt`  should have appropriate permissions because there will be a Timer Task will update this file toc.jwt by downloading the latest copy from the same location
+3. This folder `/etc/gluu/conf/fido2/mds/toc/toc.jwt`  should have appropriate permissions because there will be a Timer Task will update this file toc.jwt by downloading the latest copy from the same location
 
 ### For upgrade script:
 
@@ -14,4 +14,6 @@
 
 2. Get the latest - `wget https://mds.fidoalliance.org/ -O /etc/gluu/conf/fido2/mds/toc/toc.jwt`
 
-3. This folder `/etc/gluu/conf/fido2/mds/toc/toc.jwt`  should have appropriate permissions because there will be a Timer Task will update this file toc.jwt by downloading the latest copy from the same location
+3. `wget http://secure.globalsign.com/cacert/root-r3.crt -O /etc/gluu/conf/fido2/mds/cert/root-r3.crt`
+
+4. This folder `/etc/gluu/conf/fido2/mds/toc/toc.jwt`  should have appropriate permissions because there will be a Timer Task will update this file toc.jwt by downloading the latest copy from the same location
